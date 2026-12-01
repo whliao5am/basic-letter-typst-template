@@ -47,6 +47,9 @@ Or you can also search and use this template in [Typst Universe](https://typst.a
 
 ```typst
 #show: basic-academic-letter.with(
+  // Page size (defaults to A4)
+  paper: "us-letter",
+
   // Institutional information
   main-color: rgb("#641C78"),
   logo-img: image("assets/logo.jpg", width: 80%),
@@ -84,6 +87,16 @@ Or you can also search and use this template in [Typst Universe](https://typst.a
 I am pleased to recommend [Student Name] for admission to your graduate program...
 ```
 
+### Paper size
+
+The template uses A4 (210 × 297 mm) by default. Set `paper: "us-letter"`
+in `basic-academic-letter.with(...)` for US Letter (8.5 × 11 inches), or use
+another paper size supported by Typst's `page` function. Omitting `paper`
+preserves the existing A4 layout.
+
+The `paper` option is available in the repository source; the published
+`@preview/basic-academic-letter:0.2.0` package does not include it yet.
+
 ## Parameters Reference
 
 ### Required Parameters
@@ -108,6 +121,7 @@ I am pleased to recommend [Student Name] for admission to your graduate program.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
+| `paper` | str | `"a4"` | Page size, e.g. `"a4"` or `"us-letter"` |
 | `main-color` | color | navy | Primary color for text highlights |
 | `logo-frac` | fraction | 1.2fr | Logo column width |
 | `info-frac` | fraction | 1fr | Info column width |

@@ -1,5 +1,6 @@
 #let basic-academic-letter(
   body,
+  paper: "a4",
   main-color: navy,
   logo-frac: 1.2fr,
   info-frac: 1fr,
@@ -33,7 +34,7 @@
   set text(font: "Times New Roman", size: 11pt)
   set par(justify: true, leading: 0.65em)
   set page(
-    paper: "a4",
+    paper: paper,
     margin: (top: 1.8cm, bottom: 1.8cm, left: 2cm, right: 2cm)
   )
   show link: underline
