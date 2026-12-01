@@ -45,46 +45,39 @@ Or you can also search and use this template in [Typst Universe](https://typst.a
 
 ## Configuration
 
-```typst
-#show: basic-academic-letter.with(
-  // Page size (defaults to A4)
-  paper: "us-letter",
+Save this short, one-page example as `letter.typ` in the repository root, then run
+`typst compile letter.typ`. It uses the local source and bundled sample images.
 
-  // Institutional information
+```typst
+#import "lib.typ": basic-academic-letter
+
+#show: basic-academic-letter.with(
+  paper: "us-letter", // Omit for A4
   main-color: rgb("#641C78"),
-  logo-img: image("assets/logo.jpg", width: 80%),
-  signature-img: image("assets/signature.png", height: 30pt),
+  logo-img: image("template/assets/logo.jpg", width: 80%),
+  signature-img: image("template/assets/signature.png", height: 30pt),
   school: [School of Computer Science],
   university: [Your University],
-  site: [123 University Ave, City, State 12345],
-  phone: [+1 234 567 8900],
-  website: [https://university.edu],
-
-  // Personal information
+  site: none,
+  phone: none,
+  website: none,
   per-name: "Dr. Jane Smith",
-  per-homepage: "https://university.edu/faculty/jane-smith",
+  per-homepage: none,
   per-title: "Professor",
-  per-school: "School of Computer Science",
+  per-school: none,
   per-university: "Your University",
   per-email: "jane.smith@university.edu",
-
-  // Letter content
   salutation: [To the Admission Committee,],
   closing: [Sincerely,],
-
-  // ... other parameters ...
-
-  // Spacing customization
-  header-bottom-margin: 0cm,      // Space after header
-  date-bottom-margin: 0.8cm,      // Space after date
-  salutation-bottom-margin: 0.6cm, // Space after salutation
-  body-bottom-margin: 0.8cm,      // Space after body
-  closing-bottom-margin: 0cm,     // Space after closing
-  signature-bottom-margin: 0cm,   // Space after signature
 )
 
-// Your letter content goes here
-I am pleased to recommend [Student Name] for admission to your graduate program...
+I am pleased to recommend Alex Chen for your doctoral programme. During our
+research project, Alex demonstrated strong analytical skills, independence,
+and a thoughtful approach to solving problems.
+
+Alex communicated results clearly and worked well with the team. I am
+confident that Alex would contribute positively to your research community.
+Please contact me if you need further information.
 ```
 
 ### Paper size
