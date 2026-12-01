@@ -1,10 +1,10 @@
-#import "@preview/basic-academic-letter:0.2.0": basic-academic-letter
+#import "../../lib.typ": basic-academic-letter
 
 #show: basic-academic-letter.with(
   main-color: rgb("#045A80"),
   logo-frac: 1.5fr,
   logo-img: image("assets/logo.png", width: 100%),
-  signature-img: image("assets/signature.png", height: 30pt),
+  signature-img: image("../../template/assets/signature.png", height: 30pt),
   school: [School of Computer Science and \ Technology,],
   university: [Harbin Institute of Technology, SZ],
   site: [Taoyuan Street Nanshan District \ Shenzhen 518055, P.R.China],

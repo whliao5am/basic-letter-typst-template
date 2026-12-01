@@ -2,8 +2,8 @@
   body,
   paper: "a4",
   main-color: navy,
-  logo-frac: 1.2fr,
-  info-frac: 1fr,
+  logo-frac: 1fr,
+  info-frac: 1.1fr,
   logo-img: image,
   signature-img: image,
   school: content,
@@ -38,25 +38,24 @@
     margin: (top: 1.8cm, bottom: 1.8cm, left: 2cm, right: 2cm)
   )
   show link: underline
-  // show link: set text(fill: main-color.darken(50%))
-  // Header with logo and info
-  grid(
-    columns: (logo-frac, info-frac),
-    inset: 10pt,
-    align: (center + horizon, left),
-    grid.vline(x: 1, stroke: 1pt),
-    // Left column - Logo (centered)
-    [#figure(logo-img)],
-
-    // Right column - info
-    [
-      #if school     != none [ #text(weight: "bold", fill: main-color, school) \ ]
-      #if university != none [ #text(weight: "bold", fill: main-color, university) \ ]
-      #if site       != none [ #site \ ]
-      #if phone      != none [ #text(weight: "bold", fill: main-color)[Tel]: #phone\ ]
-      #if website    != none [ #text(weight: "bold", fill: main-color)[Url]: #website ]
-    ]
-  )
+  // Keep the letterhead together, with balanced logo and contact columns.
+  block(width: 100%, breakable: false, above: 0pt, below: 12pt)[
+    #set par(justify: false, leading: 0.4em)
+    #set text(size: 10pt)
+    #grid(
+      columns: (logo-frac, info-frac),
+      align: (center + horizon, left + horizon),
+      grid.vline(x: 1, stroke: 0.6pt + main-color.lighten(55%)),
+      grid.cell(inset: (right: 16pt), logo-img),
+      grid.cell(inset: (left: 16pt))[
+        #if school     != none [ #text(weight: "bold", fill: main-color, school) \ ]
+        #if university != none [ #text(weight: "bold", fill: main-color, university) \ ]
+        #if site       != none [ #site \ ]
+        #if phone      != none [ #text(weight: "bold", fill: main-color)[Tel]: #phone\ ]
+        #if website    != none [ #text(weight: "bold", fill: main-color)[Url]: #website ]
+      ],
+    )
+  ]
   v(header-bottom-margin)
   
   date

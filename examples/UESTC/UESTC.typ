@@ -1,10 +1,10 @@
-#import "@preview/basic-academic-letter:0.2.0": basic-academic-letter
+#import "../../lib.typ": basic-academic-letter
 
 #show: basic-academic-letter.with(
   main-color: rgb("#004098"),
   logo-frac: 1.5fr,
   logo-img: image("assets/logo.png", width: 90%),
-  signature-img: image("assets/signature.png", height: 30pt),
+  signature-img: image("../../template/assets/signature.png", height: 30pt),
   school: [School of Computer Science and \ Engineering,],
   university: [University of Electronic Science and Technology of China],
   site: [2006 Xiyuan Avenue, High-Tech Zone \ Chengdu 611731, P.R.China],

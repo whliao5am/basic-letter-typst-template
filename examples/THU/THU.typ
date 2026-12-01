@@ -1,9 +1,9 @@
-#import "@preview/basic-academic-letter:0.2.0": basic-academic-letter
+#import "../../lib.typ": basic-academic-letter
 
 #show: basic-academic-letter.with(
   main-color: rgb("#641C78"),
   logo-img: image("assets/logo.jpg", width: 80%),
-  signature-img: image("assets/signature.png", height: 30pt),
+  signature-img: image("../../template/assets/signature.png", height: 30pt),
   school: [School of Information Science and \ Technology,],
   university: [Tsinghua University],
   site: [FIT Building, Haidian District \ Beijing 100084, P.R.China],
