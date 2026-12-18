@@ -97,8 +97,7 @@ in `basic-academic-letter.with(...)` for US Letter (8.5 × 11 inches), or use
 another paper size supported by Typst's `page` function. Omitting `paper`
 preserves the existing A4 layout.
 
-The `paper` option is available in the repository source; the published
-`@preview/basic-academic-letter:0.2.0` package does not include it yet.
+US Letter support is available in `@preview/basic-academic-letter:0.2.1`.
 
 ## Parameters Reference
 
