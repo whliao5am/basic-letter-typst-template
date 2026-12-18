@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@v1
@@ -21,7 +21,31 @@ jobs:
         uses: Swatinem/rust-cache@v2.9.1
 
       - name: Install typst-package-check
-        run: cargo install --git https://github.com/typst/package-check.git typst-package-check
+        run: cargo install --locked --git https://github.com/typst/package-check.git --tag v0.8.0 typst-package-check
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Compile the source gallery
+        run: |
+          for example in examples/*/*.typ; do
+            typst compile --root . "$example" "$RUNNER_TEMP/$(basename "${example%.typ}").pdf"
+          done
+
+      - name: Stage the package as released on Universe
+        run: |
+          stage="$RUNNER_TEMP/package-check"
+          mkdir -p "$stage"
+          git archive HEAD | tar -x -C "$stage"
+          rm -rf "$stage/.github"
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$stage/typst.toml")"
+          test -n "$version"
+          package="@preview/basic-academic-letter:$version"
+          # Checkout examples use the local library; released examples use the package.
+          sed -i "s|#import \"lib.typ\"|#import \"$package\"|" "$stage/README.md"
+          sed -i "s|#import \"../../lib.typ\"|#import \"$package\"|" "$stage"/examples/*/*.typ
 
       - name: Run typst-package-check
-        run: typst-package-check check
+        run: typst-package-check check "$RUNNER_TEMP/package-check"
